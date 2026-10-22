@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// the signing key lives OUTSIDE the project so it never ends up in a shared zip:
+// RJ_KEYSTORE env var, else Documents/RahiJadeh-voice/keystore in the user's home folder
+def ksDir = new File(System.getenv('RJ_KEYSTORE') ?: new File(System.getProperty('user.home'), 'Documents/RahiJadeh-voice/keystore').path)
+def ksProps = new Properties()
+def ksFile = new File(ksDir, 'keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+
+android {
+    namespace 'ir.rahijadeh.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ir.rahijadeh.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 12
+        versionName '1.2.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile new File(ksDir, ksProps['storeFile'] ?: 'rahijadeh.jks')
+            storePassword ksProps['storePassword']
+            keyAlias ksProps['keyAlias']
+            keyPassword ksProps['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // the web app's data files are already compressed (gzip, then base64); do not let aapt try again
+    androidResources {
+        noCompress += ['txt', 'wasm', 'woff2', 'mp3']
+    }
+}

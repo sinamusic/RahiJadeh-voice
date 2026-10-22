@@ -1,0 +1,10 @@
+﻿[out:json][timeout:150];
+(
+ way["waterway"="river"]["name"~"هراز|Haraz|لار|Lar"](35.6,51.5,36.6,52.6);
+ way["natural"="water"](35.75,51.85,36.0,52.1);
+ way["natural"="coastline"](36.4,51.5,36.75,52.6);
+ node["place"~"city|town|village"](35.6,51.5,36.6,52.6);
+ node["natural"="peak"]["ele"](35.85,51.95,36.05,52.25);
+ nwr["name"~"دوازده|میربزرگ|میر بزرگ|ملک بهمن|سد لار"](35.6,51.5,36.6,52.6);
+);
+out geom;

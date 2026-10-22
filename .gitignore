@@ -1,0 +1,63 @@
+# --- Secrets: never commit ---
+keystore/
+**/keystore/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.token
+.env
+.env.*
+
+# --- Android build output ---
+.gradle/
+build/
+*.apk
+*.aab
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Old version snapshots (copies of the app folder)
+android/v*/
+android/vdbg/
+android/shots/
+
+# --- Large data / generated files ---
+iran/dem10/
+iran/dem11/
+iran/tiles/
+iran/wiki/
+iran/en/
+iran/fix/
+iran/*.pbf
+iran/*.bin.gz
+iran/*.part
+iran/*.zip
+tts/*.onnx
+tts/*.part*
+server/pub/
+server/x.tar.*
+tools/scrcpy*/
+tools/*.zip
+promo/*.mp4
+promo/px/
+dbg/
+
+# --- Logs and caches ---
+*.log
+*.err
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+
+# Packaged release zips
+android/*.zip
+# Old 1.0.0 copy and split transfer archives
+android/RahiJadeh/
+android/[a-z].[0-9]
+map/mapdata/*.zip
